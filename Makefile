@@ -1,7 +1,7 @@
-CFLAGS= -Wall -Wextra
+CFLAGS= -Wall -Wextra -Iinclude src/*.c
 
-av: main.c
-	gcc $(CFLAGS) main.c -o av -lcrypto
+av: src/main.c
+	gcc $(CFLAGS) -o av -lcrypto
 
 clean:
 	rm -f av
