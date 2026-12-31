@@ -1,6 +1,6 @@
 CFLAGS= -Wall -Wextra -Iinclude src/*.c
 
-av: src/main.c
+av: src/*.c
 	gcc $(CFLAGS) -o av -lcrypto
 
 clean:
