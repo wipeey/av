@@ -8,19 +8,23 @@
 void print_usage(const char *command) {
     fprintf(stderr,
             "Usage: %s <file>\n"
+            "       %s -h (show help page)\n"
             "       %s -r <directory>\n",
-            command, command);
+            command, command, command);
 }
 
 int main(int argc, char *argv[]){
     uint8_t directory_check = 0;
     int opt;
 
-    while ((opt = getopt(argc, argv, "r")) != -1) {
+    while ((opt = getopt(argc, argv, "rh")) != -1) {
         switch (opt) {
         case 'r':
             directory_check = 1;
             break;
+        case 'h':
+            print_usage(argv[0]);
+            exit(EXIT_SUCCESS);
         default:
             print_usage(argv[0]);
             exit(EXIT_FAILURE);
@@ -37,7 +41,7 @@ int main(int argc, char *argv[]){
     if(!directory_check) {
         FILE *input_file = fopen(path, "rb");
 
-        is_checksum_flagged(input_file, path, &directory_check); 
+        if (is_checksum_flagged(input_file, path, &directory_check) == 1) printf("%s: file safe\n", path); 
 
         fclose(input_file);
     } else {
