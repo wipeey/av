@@ -60,7 +60,7 @@ int main(int argc, char *argv[]){
 
             FILE *current_file = fopen(full_path, "rb");
             
-            is_checksum_flagged(current_file, full_path, &directory_check); 
+            if (is_checksum_flagged(current_file, full_path, &directory_check)) printf("%s: file safe\n", de->d_name);
             
             free(full_path);
             full_path=NULL;
