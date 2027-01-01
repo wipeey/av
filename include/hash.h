@@ -7,6 +7,5 @@
 #include <openssl/types.h>
 
 void calculate_sha256_sum(FILE *file, unsigned char out[32]);
-int hex_to_bytes(const char *hex, unsigned char out[32]);
 
 #endif

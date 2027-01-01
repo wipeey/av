@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 #include <openssl/evp.h>
 #include <openssl/types.h>
 
@@ -22,14 +21,4 @@ void calculate_sha256_sum(FILE *file, unsigned char out[32]) {
 	
 	EVP_MD_CTX_free(mdctx);
 }
-
-int hex_to_bytes(const char *hex, unsigned char out[32]) {
-    if (strlen(hex) != 64) return 1;
-    for (size_t i = 0; i < 32; i++) {
-        if (sscanf(hex + 2 * i, "%2hhx", &out[i]) != 1) return 1;
-    }
-
-    return 0;
-}
-
 
