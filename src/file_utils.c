@@ -26,8 +26,8 @@ int is_file_size_flagged(const char *path) {
     return is_size_in_db(size);
 }
 
-int is_checksum_flagged(FILE *file, const char *path, uint8_t *directory_check) {
-    if (*directory_check == 0) {
+int is_checksum_flagged(FILE *file, const char *path, uint8_t directory_check) {
+    if (directory_check == 0) {
         if(is_file_correct(path) != 0) {
             fprintf(stderr, "Error: Not a valid file\n");
             exit(EXIT_FAILURE);

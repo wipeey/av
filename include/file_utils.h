@@ -9,6 +9,6 @@
 #include "hash.h"
 
 int is_file_correct(const char *path);
-int is_checksum_flagged(FILE *file, const char *path, uint8_t *directory_check);
+int is_checksum_flagged(FILE *file, const char *path, uint8_t directory_check);
 
 #endif

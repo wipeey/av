@@ -41,7 +41,7 @@ int main(int argc, char *argv[]){
     if(!directory_check) {
         FILE *input_file = fopen(path, "rb");
 
-        if (is_checksum_flagged(input_file, path, &directory_check) == 1) printf("%s: file safe\n", path); 
+        if (is_checksum_flagged(input_file, path, directory_check) == 1) printf("%s: file safe\n", path); 
 
         fclose(input_file);
     } else {
@@ -60,7 +60,7 @@ int main(int argc, char *argv[]){
 
             FILE *current_file = fopen(full_path, "rb");
             
-            if (is_checksum_flagged(current_file, full_path, &directory_check)) printf("%s: file safe\n", de->d_name);
+            if (is_checksum_flagged(current_file, full_path, directory_check)) printf("%s: file safe\n", de->d_name);
             
             free(full_path);
             full_path=NULL;
